@@ -20,8 +20,10 @@ router.use(authenticate);
  *     parameters:
  *       - in: query
  *         name: project_id
+ *         description: Filter by project UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: List of tasks
@@ -53,9 +55,11 @@ router.get('/', taskQueryValidator, handleValidationErrors, requireRole('VIEW', 
  *               description:
  *                 type: string
  *               project_id:
- *                 type: integer
+ *                 type: string
+ *                 format: uuid
  *               assigned_user_id:
- *                 type: integer
+ *                 type: string
+ *                 format: uuid
  *               status:
  *                 type: string
  *                 enum: [todo, in_progress, review, done]
@@ -82,8 +86,10 @@ router.post('/', createTaskValidator, handleValidationErrors, requireRole('EDIT'
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Task UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Task details
@@ -106,8 +112,10 @@ router.get('/:id', taskIdValidator, handleValidationErrors, requireRole('VIEW', 
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Task UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -126,7 +134,8 @@ router.get('/:id', taskIdValidator, handleValidationErrors, requireRole('VIEW', 
  *                 type: string
  *                 enum: [low, medium, high, urgent]
  *               assigned_user_id:
- *                 type: integer
+ *                 type: string
+ *                 format: uuid
  *     responses:
  *       200:
  *         description: Task updated
@@ -149,8 +158,10 @@ router.put('/:id', taskIdValidator, updateTaskValidator, handleValidationErrors,
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Task UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Task deleted

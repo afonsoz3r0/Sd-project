@@ -11,6 +11,7 @@ const authenticate = require('../middlewares/auth');
  *   post:
  *     summary: Register a new user
  *     tags: [Auth]
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:
@@ -46,6 +47,7 @@ router.post('/register', registerValidator, handleValidationErrors, (req, res, n
  *   post:
  *     summary: Login user
  *     tags: [Auth]
+ *     security: []
  *     requestBody:
  *       required: true
  *       content:

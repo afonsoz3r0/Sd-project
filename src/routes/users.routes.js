@@ -37,8 +37,10 @@ router.get('/', requireRole('VIEW', 'EDIT', 'ADMIN'), (req, res, next) => {
  *       - in: path
  *         name: id
  *         required: true
+ *         description: User UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: User details
@@ -61,8 +63,10 @@ router.get('/:id', userIdValidator, handleValidationErrors, requireRole('VIEW', 
  *       - in: path
  *         name: id
  *         required: true
+ *         description: User UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -97,8 +101,10 @@ router.put('/:id', userIdValidator, updateUserValidator, handleValidationErrors,
  *       - in: path
  *         name: id
  *         required: true
+ *         description: User UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: User deleted

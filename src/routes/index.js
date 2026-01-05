@@ -13,6 +13,7 @@ const db = require('../db/knex');
  *   get:
  *     summary: Health check endpoint (public)
  *     tags: [Health]
+ *     security: []
  *     responses:
  *       200:
  *         description: API is healthy

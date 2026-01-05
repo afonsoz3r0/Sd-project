@@ -187,6 +187,12 @@ const options = {
         description: 'Task management endpoints',
       },
     ],
+    // Require authentication by default for all endpoints
+    security: [
+      {
+        bearerAuth: [],
+      },
+    ],
   },
   apis: ['./src/routes/*.js', './src/controllers/*.js'],
 };

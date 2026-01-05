@@ -17,3 +17,9 @@ done
 >&2 echo "PostgreSQL is up - executing command"
 exec $cmd
 
+
+
+
+
+
+

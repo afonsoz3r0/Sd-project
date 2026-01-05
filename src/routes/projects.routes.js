@@ -20,8 +20,10 @@ router.use(authenticate);
  *     parameters:
  *       - in: query
  *         name: team_id
+ *         description: Filter by team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: List of projects
@@ -53,7 +55,8 @@ router.get('/', projectQueryValidator, handleValidationErrors, requireRole('VIEW
  *               description:
  *                 type: string
  *               team_id:
- *                 type: integer
+ *                 type: string
+ *                 format: uuid
  *               status:
  *                 type: string
  *                 enum: [planning, active, on_hold, completed, cancelled]
@@ -77,8 +80,10 @@ router.post('/', createProjectValidator, handleValidationErrors, requireRole('ED
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Project UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Project details
@@ -101,8 +106,10 @@ router.get('/:id', projectIdValidator, handleValidationErrors, requireRole('VIEW
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Project UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -139,8 +146,10 @@ router.put('/:id', projectIdValidator, updateProjectValidator, handleValidationE
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Project UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Project deleted

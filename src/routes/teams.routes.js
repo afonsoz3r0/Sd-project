@@ -66,8 +66,10 @@ router.post('/', createTeamValidator, handleValidationErrors, requireRole('EDIT'
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Team details
@@ -90,8 +92,10 @@ router.get('/:id', teamIdValidator, handleValidationErrors, requireRole('VIEW', 
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -125,8 +129,10 @@ router.put('/:id', teamIdValidator, updateTeamValidator, handleValidationErrors,
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Team deleted
@@ -149,8 +155,10 @@ router.delete('/:id', teamIdValidator, handleValidationErrors, requireRole('ADMI
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     requestBody:
  *       required: true
  *       content:
@@ -161,7 +169,8 @@ router.delete('/:id', teamIdValidator, handleValidationErrors, requireRole('ADMI
  *               - user_id
  *             properties:
  *               user_id:
- *                 type: integer
+ *                 type: string
+ *                 format: uuid
  *               role:
  *                 type: string
  *                 enum: [member, lead, admin]
@@ -185,13 +194,17 @@ router.post('/:id/members', teamIdValidator, addMemberValidator, handleValidatio
  *       - in: path
  *         name: id
  *         required: true
+ *         description: Team UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *       - in: path
  *         name: userId
  *         required: true
+ *         description: User UUID
  *         schema:
- *           type: integer
+ *           type: string
+ *           format: uuid
  *     responses:
  *       200:
  *         description: Member removed
